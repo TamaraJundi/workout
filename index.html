@@ -363,12 +363,12 @@
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxgx80NQtp43UZs-SOHlEhGIPuCSVNaOjamjcBISKZTdqA-KkQpVEOlz4CySLO2TA7Z1g/exec";
 
 // Workout tabs (must match the Google Sheet tab names). Accent from the new palette.
-const WORKOUTS = ["Leg A","Leg B","Upper 1","Upper 2"];
+const WORKOUTS = ["Leg M","Leg W","Pull","Push"];
 const ACCENTS = {
-  "Leg A":"#7209B7",    // purple
-  "Leg B":"#2A9D8F",    // teal/green
-  "Upper 1":"#4895EF",  // blue
-  "Upper 2":"#B5179E",  // magenta
+  "Leg M":"#7209B7",    // purple
+  "Leg W":"#2A9D8F",    // teal/green
+  "Pull":"#4895EF",     // blue
+  "Push":"#B5179E",     // magenta
   "Overview":"#4CC9F0", // sky
   "Stretch":"#00B4D8",  // cyan
   "Daily Log":"#2A9D8F" // teal
@@ -454,7 +454,7 @@ function fmtDate(v){
 /* ---------- build UI ---------- */
 function buildTabs(){
   const tabs=document.getElementById('tabs');
-  const order=[...WORKOUTS,"Overview","Stretch","Daily Log"];
+  const order=["Daily Log",...WORKOUTS,"Stretch","Overview"];
   order.forEach(name=>{
     const b=document.createElement('button');
     b.className='tab';b.dataset.session=name;b.textContent=name;
@@ -835,9 +835,7 @@ function buildCalendar(){
 document.addEventListener('DOMContentLoaded',()=>{
   buildTabs();buildPanels();
   document.querySelector('.preset[data-sec="30"]').classList.add('active');
-  let start=WORKOUTS[0];
-  try{const t=localStorage.getItem('wt-tab');if(t&&(WORKOUTS.includes(t)||t==='Overview'||t==='Stretch'||t==='Daily Log'))start=t;}catch(e){}
-  switchTab(start);
+  switchTab("Daily Log");   // always open on Daily Log
 });
 </script>
 </body>
